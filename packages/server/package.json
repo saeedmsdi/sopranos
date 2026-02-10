@@ -1,0 +1,31 @@
+{
+  "name": "@sopranos/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sopranos Server - Cloudflare Workers API with Hono",
+  "type": "module",
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir=dist",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "clean": "rm -rf dist .wrangler",
+    "db:migrate": "wrangler d1 execute sopranos-db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute sopranos-db --remote --file=./schema.sql"
+  },
+  "dependencies": {
+    "@hono/swagger-ui": "^0.5.3",
+    "@hono/zod-openapi": "^0.18.0",
+    "hono": "^4.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "fast-check": "^4.5.3",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.99.0"
+  }
+}
